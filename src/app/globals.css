@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Màu lấy theo bản phác giao diện */
+@theme {
+  --color-accent: #2f4fc9;
+  --color-accent-soft: #eef2ff;
+  --color-ink: #1a1d26;
+  --color-muted: #5b6275;
+  --color-line: #e3e7ef;
+  --color-canvas: #f4f6fa;
+  --color-warm: #9a3412;
+  --color-warm-soft: #fff1e6;
+  --color-good: #166534;
+  --color-good-soft: #dcfce7;
+  --color-bad: #9b1c1c;
+  --color-bad-soft: #fde2e2;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Hiệu ứng khi bấm tab: phần được chuyển tới nháy viền xanh rồi mờ dần */
+@keyframes nav-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgb(47 79 201 / 0.6);
+  }
+  25% {
+    box-shadow: 0 0 0 6px rgb(47 79 201 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(47 79 201 / 0);
+  }
+}
+
+.nav-flash {
+  border-radius: 1rem;
+  animation: nav-flash 1.2s ease-out 0.25s both;
+}
+
+.nav-flash:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-flash {
+    animation: none;
+    box-shadow: 0 0 0 4px rgb(47 79 201 / 0.5);
+  }
 }
